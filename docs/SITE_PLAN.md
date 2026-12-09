@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | Multicolor Sweeper | `hanagemaru/multicolor-sweeper` | 公開中 |
 | Putt | `hanagemaru/putt` | 公開中 |
+| 競走馬血統ならべ | `hanagemaru/-family-tree-game` | 公開中 |
 
 Gradient Sweeper is **not** published on this hub. Its pages and links were removed on 2026-09-04.
 
@@ -20,11 +21,13 @@ Gradient Sweeper is **not** published on this hub. Its pages and links were remo
 | Hub site | `https://hanage.app/` |
 | Games index | `https://hanage.app/games/` |
 | Multicolor Sweeper introduction | `https://hanage.app/games/multicolor-sweeper/` |
-| Multicolor Sweeper game (current legacy URL) | `https://mcsweeper.hanage.app/` |
-| Multicolor Sweeper game (planned, **not yet published**) | `https://hanage.app/games/multicolor-sweeper/play/` |
+| Multicolor Sweeper legacy game (still playable) | `https://mcsweeper.hanage.app/` |
+| Multicolor Sweeper game (**published**) | `https://hanage.app/games/multicolor-sweeper/play/` |
 | Putt introduction | `https://hanage.app/games/putt/` |
 | Putt game (**published**) | `https://hanage.app/games/putt/play/` |
 | Putt legacy game (still playable) | `https://putt.hanage.app/` |
+| 競走馬血統ならべ introduction | `https://hanage.app/games/horse-pedigree/` |
+| 競走馬血統ならべ game (**published**) | `https://hanage.app/games/horse-pedigree/play/` |
 
 The catalog's play URLs live in `src/lib/site.ts` (`GAME_URLS`) and are guarded by per-game release flags. Do not switch a flag or add a play URL to the sitemap until its production route is verified. The root domain is the canonical origin for new app paths; www app paths must redirect to the root to avoid duplicate localStorage identities.
 
@@ -74,7 +77,8 @@ The hub deploys from `main` to Cloudflare Workers Static Assets. The Next.js sta
 - Primary URL: `https://hanage.app/`
 - Alias: `https://www.hanage.app/`
 - Worker URL: `https://hanage-hub.jibunnha.workers.dev/`
-- Multicolor Sweeper currently runs at its legacy subdomain on Cloudflare Workers with a D1 ranking database; the same-domain play path is not yet published.
+- Multicolor Sweeper is live at `hanage.app/games/multicolor-sweeper/play/` via its independent `sweeper-hub` Worker and at `mcsweeper.hanage.app/`. Both share the game's production ranking D1.
+- 競走馬血統ならべ is live at `hanage.app/games/horse-pedigree/play/` via its independent `horse-pedigree-hub` Worker and its own ranking D1. See [current status](PROJECT_STATUS.md).
 - Putt is live at `hanage.app/games/putt/play/` via its independent `putt-hub` Worker, and at the existing `putt.hanage.app/` Worker. Both read the same production `putt-ranking` D1. GitHub Pages is only a legacy fallback.
 - The former Netlify project is kept only as a temporary rollback target; its custom domains are detached.
 
