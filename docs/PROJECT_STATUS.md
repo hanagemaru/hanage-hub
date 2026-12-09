@@ -1,6 +1,17 @@
 # Project status
 
-## 2026-12-04: 3ゲームのリンクプレビュー画像（OGP）を設定・本番反映（最新）
+## 2026-12-10: SNS共有・集客記録の同期（最新）
+
+- 公開中は Putt・Multicolor Sweeper・競走馬血統ならべの3作品。正式プレイURLはそれぞれ `https://hanage.app/games/<slug>/play/`（slug: putt / multicolor-sweeper / horse-pedigree）。Putt/Sweeperの旧URLも維持し、作品ごとのランキングD1を共用する。
+- **結果共有は2作品のみ公開済み**（Putt #116、Sweeper #53、2026-10-23）。結果画面の「結果をシェア」1ボタンから端末の共有メニューにPNG・簡潔な結果文・リンクを渡す。画像は端末内生成。ハッシュタグ・挑戦文・専用Xボタンは現行仕様に含めない。非対応時の画像/文章表示を用意。共有リンクは11/25に正式プレイURLへ変更（`utm_source=share&utm_medium=share` 維持、Putt #119 / Sweeper #57）。
+- **OGPは3作品とも公開済み**（12/4、Putt #120 / Sweeper #60 / 血統ならべ #19）。1200×630の固定ゲーム紹介画像であり、個々の結果画像とは別。Xでのカード表示、変更後の共有文・URL・画像の実機動作、共有経由の計測は未確認。
+- **血統ならべの結果共有は未実装**。文面案は難易度・補正タイム・ヒント/ミス（馬名なし）。画像なしの「Xでポスト」追加、共通部品化、投稿インセンティブ、週間チャレンジ/報酬は検討段階。新たな仕様決定はしていない。
+- 計測: Puttは訪問/初打/ホール完了/ラウンド完了、Sweeperは訪問/初回開封（新旧URL別）。血統ならべは訪問/開始/完了を実装済み、mainの `wrangler.hub.jsonc` で production 設定を確認。血統ならべの本番D1受信・最新集計値は今回未確認。永続訪問者IDを使わないため翌日/翌週再訪率は未計測。
+- 最新の確認済みD1集計は11/24（Putt 66訪問・19初打、Sweeper 173訪問・93初回開封、共有経由0件）。訪問はタブ単位で人数ではない。12/10時点の実績に読み替えない。Search Console・Cloudflare Web Analyticsの最新数値、実際のインデックス登録は未確認。
+- AdSenseは11/24に3回目否認（有用性の低いコンテンツ）。直ちに同条件で再申請せず、実利用・流入を増やして判断する。集客の目的は無料流入と継続利用の増加。少額広告は認知・共有・再訪の起点と位置付ける。
+- 記録の優先順位: 本ファイルの最新節 → [AI_HANDOFF.md](AI_HANDOFF.md) → 個別リポジトリの最新実装/検証。日付付きの旧集客計画は当時の履歴。今回の同期は文書のみで、実装変更、本番DB再集計、実機確認は行っていない。
+
+## 2026-12-04: 3ゲームのリンクプレビュー画像（OGP）を設定・本番反映（当時の記録）
 
 - Putt・Multicolor Sweeper・競走馬血統ならべの各ゲームのページに、1200×630のカード画像（`ogp.png`）と `og:` / `twitter:card=summary_large_image` のタグを追加。Xなどにリンクを貼ると大きなプレビューが出る。画像URLは3つとも `https://hanage.app/games/<slug>/play/ogp.png`（旧URL側のページも同じ画像を参照）。
 - PR: [Putt #120](https://github.com/hanagemaru/putt/pull/120)、[Sweeper #60](https://github.com/hanagemaru/multicolor-sweeper/pull/60)、[血統ならべ #19](https://github.com/hanagemaru/-family-tree-game/pull/19)。各ゲームのビルド・テスト成功。2026-12-04に本番HTTPでタグと画像（`image/png`）を確認。
@@ -50,7 +61,7 @@
 - 新しいオリジナルアプリは完成度を確認できれば審査中も追加可能という方針。**この段階で新アプリが公開済みとは記録しない**。
 
 
-## 2026-11-15: 両ゲームのSearch Consoleインデックス登録リクエスト完了（最新）
+## 2026-11-15: 両ゲームのSearch Consoleインデックス登録リクエスト完了（当時の記録）
 
 - ユーザーが2026-11-15に、`https://hanage.app/games/putt/play/`および`https://hanage.app/games/multicolor-sweeper/play/`の**双方についてSearch Consoleでインデックス登録をリクエストした**ことを報告。
 - Puttは2026-11-15のSearch Consoleライブテスト画像で「URLはGoogleに登録できます」「ページをインデックスに登録可能です」と表示され、技術的なインデックス登録可能性を確認済み。
@@ -58,14 +69,14 @@
 - **注意:** リクエスト送信済みはGoogleインデックス登録済みを意味しない。実際の登録・検索結果への掲載は未確認。Sweeperのライブテスト結果画面そのものは本会話では受領していない。
 - **次:** AdSense側の審査ステータスを確認し、`hanage.app`の再申請を判断する。再申請済みとは記録しない。
 
-## 2026-11-15: 両ゲームのiPhone Safari実機確認完了（最新）
+## 2026-11-15: 両ゲームのiPhone Safari実機確認完了（当時の記録）
 
 - ユーザーが**PuttとMulticolor Sweeperの両方**で、ハブの「遊ぶ」から**別タブ**で新ゲームが開き、**プレイとランキング表示**が正常であることを報告。
 - 両ゲームのハブ配下移行は公開と実機での主要画面・導線確認まで完了。旧URL、既存ランキングD1、各URLの匿名ID独立の方針は維持。
 - **未確認・次の段階:** 新URLのSearch Consoleでのインデックス状況／URL検査、AdSense審査・再申請状況。ホーム画面PWAのすべての起動条件、異なるオリジンからの新規記録登録の実機検証は今回の報告の範囲外。
 - 以下2026-11-14節の「ユーザーによるiPhone実機確認待ち」は当時の状況を示す履歴。本節を最新の正本とする。
 
-## 2026-11-14: Putt / Multicolor Sweeper両方をハブ内で本番公開（最新）
+## 2026-11-14: Putt / Multicolor Sweeper両方をハブ内で本番公開（当時の記録）
 
 - **公開済み:** https://hanage.app/games/putt/play/ と https://hanage.app/games/multicolor-sweeper/play/ 。既存の `putt.hanage.app` と `mcsweeper.hanage.app` は双方とも稼働継続。
 - ハブの両ゲーム紹介ページの「遊ぶ」はハブ配下の新URLを**別タブ**で開く。作品の紹介文・制作ノート・画像は維持。新ゲームから紹介へ戻るリンクは同タブ、遊び方は別タブ。
@@ -78,7 +89,7 @@
 - 以下の「Sweeper未移行」「本番未反映」は過去の準備段階の履歴であり、**この節が現行の正本**。
 
 
-## 2026-11-14: Puttをhanage.app配下で本番公開（最新・検証済み）
+## 2026-11-14: Puttをhanage.app配下で本番公開（当時の記録）
 
 - **公開済み:** https://hanage.app/games/putt/play/。既存 https://putt.hanage.app/ も引き続き利用可能。新Worker`putt-hub`はPuttの専用パスのみに割り当て、ハブ本体のWorkerを残した。
 - ハブのPutt紹介ページの**「遊ぶ」は新URLを別タブで開く**。既存紹介文・制作ノート・画像は変更していない。新Puttの「ゲーム紹介に戻る」は同タブ、「遊び方」は別タブ。

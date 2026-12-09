@@ -1,13 +1,13 @@
 # AIアシスタント向けの引き継ぎ（ChatGPT・Claudeなど共通）
 
-最終更新: 2026-12-09。どのAIでも、作業の前にこのファイルと `docs/PROJECT_STATUS.md` の**先頭の節**を読むこと。古い計画書は、後の実装で内容が変わっていることがある。**迷ったら `PROJECT_STATUS.md` の新しい節を正とする。**
+最終更新: 2026-12-10。どのAIでも、作業の前にこのファイルと `docs/PROJECT_STATUS.md` の**先頭の節**を読むこと。古い計画書は、後の実装で内容が変わっていることがある。**迷ったら `PROJECT_STATUS.md` の新しい節を正とする。**
 
 ## 読む順番
 
 1. [AGENTS.md](../AGENTS.md) … 作業ルール（本番ドメイン・広告設定を無断で変えない、秘密情報を置かない、など）。
 2. [docs/PROJECT_STATUS.md](./PROJECT_STATUS.md) … 現在地。上の節ほど新しい。
 3. [docs/SITE_PLAN.md](./SITE_PLAN.md) … サイト構成の方針。
-4. 目的に応じて: [ADSENSE_CONTENT_PLAN.md](./ADSENSE_CONTENT_PLAN.md)（AdSense）、[GROWTH_PLAN_2026-10-22.md](./GROWTH_PLAN_2026-10-22.md)（集客。実装状況は古い）、[MONETIZATION_NOTES.md](./MONETIZATION_NOTES.md)、[WRITING_STYLE.md](./WRITING_STYLE.md)（文章）。
+4. 目的に応じて: [ADSENSE_CONTENT_PLAN.md](./ADSENSE_CONTENT_PLAN.md)（AdSense）、[GROWTH_PLAN_2026-10-22.md](./GROWTH_PLAN_2026-10-22.md)（集客の当初計画・履歴。最新状況はPROJECT_STATUS）、[MONETIZATION_NOTES.md](./MONETIZATION_NOTES.md)、[WRITING_STYLE.md](./WRITING_STYLE.md)（文章）。
 
 ## リポジトリ（すべて公開）
 
@@ -20,12 +20,12 @@
 
 `main` へのマージは本番へ自動デプロイされる。マージ前に、所有者の許可を得ること。
 
-## 現在地（2026-12-09）
+## 現在地（2026-12-10）
 
 - **AdSense**: 3回連続で否認（2026-09-19、11-13、11-24）。理由はすべて「有用性の低いコンテンツ」。個別ページの違反指摘はなく、サイト全体の評価。**承認済みと推測しない。** 方針は、実利用者と流入を増やしてから再申請を判断する。
 - **規模（本番D1の実測、2026-11-24時点）**: 訪問（タブ単位。人数ではない）はPutt 66、Sweeper 173。Xの広告流入はすべて旧URL。検索流入はほぼゼロ。1日あたり数件〜10件ほど。
-- **実装済み**: 3ゲームの画像付き結果共有（PuttとSweeper）、共有リンクの新URL化、3ゲームのOGP画像（リンクカード）、3ゲームの訪問・プレイ計測（個人を特定しない）。
-- **未実施**: 血統ならべの「結果をシェア」、画像なしの「Xでポスト」ボタン、Search ConsoleとCloudflare Web Analyticsの数値確認、XでOGPカードが出るかの実機確認。
+- **実装済み**: 2ゲーム（PuttとSweeper）の画像付き結果共有と共有リンクの新URL化、3ゲームの固定OGP画像（リンクカード）、3ゲームの訪問・プレイ計測コード（個人を特定しない）。血統ならべはmainの本番設定がproduction。本番D1受信・集計は未確認。
+- **未実施**: 血統ならべの「結果をシェア」、画像なしの「Xでポスト」ボタン、変更後の共有文・画像・リンクと共有流入計測の実機確認、Search ConsoleとCloudflare Web Analyticsの数値確認、XでOGPカードが出るかの実機確認。
 
 ## 数字の見方・取り方
 
