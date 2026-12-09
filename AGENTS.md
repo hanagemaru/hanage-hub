@@ -29,7 +29,7 @@ Do not add server-only Next.js features unless the hosting/export strategy is in
 
 ## Working rules
 
-1. Read `README.md`, `docs/PROJECT_STATUS.md`, and the relevant part of `docs/SITE_PLAN.md` before making structural changes.
+1. Read `docs/AI_HANDOFF.md`, `README.md`, `docs/PROJECT_STATUS.md`, and the relevant part of `docs/SITE_PLAN.md` before making structural changes.
 2. Preserve the tile-based catalog direction and verify mobile layouts first.
 3. Keep each game/app in its own source repository and deployable Worker, but publish new app play URLs under `https://hanage.app/` (normally `/games/<slug>/play/`). The catalog links to these same-domain URLs, opening games in a separate tab. Keep existing legacy subdomains running during parallel publication; do not redirect or merge player identities automatically. The rollout plan and live availability are recorded in `docs/SITE_PLAN.md` and `docs/PROJECT_STATUS.md`.
 4. Do not commit credentials, analytics secrets, advertising IDs, or Netlify tokens.
