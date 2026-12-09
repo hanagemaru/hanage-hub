@@ -12,10 +12,11 @@
 - Netlify fallback: https://hanage-hub.netlify.app/ (custom domains detached; retirement pending)
 - Putt（新しい正式プレイURL・公開済み）: https://hanage.app/games/putt/play/
 - Putt（旧URL・利用継続）: https://putt.hanage.app/
-- Multicolor Sweeper（現行URL）: https://mcsweeper.hanage.app/
-- Multicolor Sweeper（将来の追加先・未公開）: https://hanage.app/games/multicolor-sweeper/play/
+- Multicolor Sweeper（正式プレイURL・公開済み）: https://hanage.app/games/multicolor-sweeper/play/
+- Multicolor Sweeper（旧URL・利用継続）: https://mcsweeper.hanage.app/
+- 競走馬血統ならべ（正式プレイURL・公開済み）: https://hanage.app/games/horse-pedigree/play/
 
-The catalog's game URLs are selected in `src/lib/site.ts` (`GAME_URLS`) using per-game release flags. Do not enable a new path before its independent Worker, assets, API and shared ranking D1 have been verified in production. Putt is live at the new path; Multicolor Sweeper has not migrated yet. Old subdomains stay playable and must not be forcibly redirected.
+The catalog's game URLs are selected in `src/lib/site.ts` (`GAME_URLS`) using per-game release flags. Do not enable a new path before its independent Worker, assets, API and shared ranking D1 have been verified in production. All three games are live at their same-domain play paths. Putt and Multicolor Sweeper retain their old subdomains and share each game's ranking D1 across the two origins; horse pedigree has its own D1. Old subdomains stay playable and must not be forcibly redirected. See [current status](docs/PROJECT_STATUS.md).
 
 Changes merged into `main` are deployed automatically to Cloudflare when the repository variable `CLOUDFLARE_DEPLOY` is `true`.
 Netlify remains temporarily available for rollback and may continue to provide Deploy Previews until it is retired.
