@@ -84,6 +84,7 @@ npm run build
 - Codex reads [AGENTS.md](./AGENTS.md).
 - Claude Code reads [CLAUDE.md](./CLAUDE.md), which imports the same shared instructions.
 - Current decisions and handoff notes are recorded in [docs/PROJECT_STATUS.md](./docs/PROJECT_STATUS.md).
+- Any AI assistant (ChatGPT, Claude, etc.) should start from [docs/AI_HANDOFF.md](./docs/AI_HANDOFF.md).
 - The longer-term site structure is recorded in [docs/SITE_PLAN.md](./docs/SITE_PLAN.md).
 
 The site is built with Next.js and TypeScript and exported as a static site for Cloudflare Workers Static Assets.
