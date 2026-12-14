@@ -1,6 +1,16 @@
 # Project status
 
-## 2026-12-10: SNS共有・集客記録の同期（最新）
+## 2026-12-14: X共有・動的OGP横展開（最新）
+
+- **Multicolor Sweeper: 本番完了。** [#62](https://github.com/hanagemaru/multicolor-sweeper/pull/62)でX専用ボタン、結果別1200×630 PNG、共有UTM付きリンクを新旧両URLへ公開。画像保存・ランキングDB追加書き込みなし。盤面・時間・色数・難易度を反映する。固定OGPも従来どおり。
+- [#63](https://github.com/hanagemaru/multicolor-sweeper/pull/63)で共有カードから中間結果ページを挟まずスタート画面に自動遷移。12/12の[本番デプロイ・検証](https://github.com/hanagemaru/multicolor-sweeper/actions/runs/48987566352)成功、新旧配信、PNG、crawler用HTML、実ブラウザ、計測を確認。ユーザーは変更後の挙動を「OKだと思います」と報告。CPU消費・実流入効果は未計測。
+- **Putt: 試作PR [#122](https://github.com/hanagemaru/putt/pull/122)。本番は従来の標準共有。** 4コース・9ホール別打数・ギブアップ・日英対応のDotGothic16動的OGPとXボタン。共有先は同じコースへ直接起動。独立プレビューの[画像・ブラウザ検証](https://github.com/hanagemaru/putt/actions/runs/49191221578)成功、最終修正のCIは別途確認。本番D1非接続。
+- **競走馬血統ならべ: UI刷新 [#22](https://github.com/hanagemaru/-family-tree-game/pull/22)**。ゲーム中メニューのプライバシー・利用規約リンク欠落を修正し、320/390/430pxの[プレビュー検証](https://github.com/hanagemaru/-family-tree-game/actions/runs/49190645780)成功。https://horse-pedigree-native-ui-preview.jibunnha.workers.dev/ 。本番未反映。
+- 血統ならべのX共有・動的OGPは #22 を土台にした[追加PR #23](https://github.com/hanagemaru/-family-tree-game/pull/23)で試作。難易度・補正タイム・ヒント/ミス/自動配置のみ、馬名・解答は含めない。独立Workerで検証。本番未反映。#22承認・マージ後に展開順を確定する。
+- 今後: 2作品の実機プレビュー確認→承認後に正式URL・配信・Xカード検証→最新流入集計（11/24以降未取得）→少額広告・再訪策の判断。AdSenseは従来方針どおり保留。未承認の本番マージはしない。
+- 前節以降は当時の履歴。最新実装の状態は上記と各PR/Actionsを優先する。
+
+## 2026-12-10: SNS共有・集客記録の同期（当時の記録）
 
 - 公開中は Putt・Multicolor Sweeper・競走馬血統ならべの3作品。正式プレイURLはそれぞれ `https://hanage.app/games/<slug>/play/`（slug: putt / multicolor-sweeper / horse-pedigree）。Putt/Sweeperの旧URLも維持し、作品ごとのランキングD1を共用する。
 - **結果共有は2作品のみ公開済み**（Putt #116、Sweeper #53、2026-10-23）。結果画面の「結果をシェア」1ボタンから端末の共有メニューにPNG・簡潔な結果文・リンクを渡す。画像は端末内生成。ハッシュタグ・挑戦文・専用Xボタンは現行仕様に含めない。非対応時の画像/文章表示を用意。共有リンクは11/25に正式プレイURLへ変更（`utm_source=share&utm_medium=share` 維持、Putt #119 / Sweeper #57）。
