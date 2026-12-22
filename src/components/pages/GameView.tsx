@@ -2,13 +2,14 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { GameArtwork } from "@/components/GameArtwork";
 import { Markdown } from "@/components/Markdown";
+import { HorseScreenshotCredits } from "@/components/pages/HorseScreenshotCredits";
 import { Screenshots } from "@/components/Screenshots";
 import { getContent, screenshots, specList } from "@/lib/content";
 import { localePath, type Locale } from "@/lib/i18n";
-import { HUB_PLAY_ENABLED, type Game } from "@/lib/site";
+import { HUB_PLAY_ENABLED, localizedPlayUrl, type Game } from "@/lib/site";
 import { getGameNote, noteRoute } from "@/lib/writing";
 
-export function GameView({ game, locale }: { game: Game; locale: Locale }) {
+export function GameView({ game, locale, titleLines = game.titleLines }: { game: Game; locale: Locale; titleLines?: readonly string[] }) {
   const t = getContent(locale);
   const text = t.games[game.id];
   const maker = getGameNote(locale, game);
@@ -18,7 +19,7 @@ export function GameView({ game, locale }: { game: Game; locale: Locale }) {
         <GameArtwork kind={game.artwork} detail />
         <div className="gameIntroCopy">
           <h1>
-            {game.titleLines.map((line, index) => (
+            {titleLines.map((line, index) => (
               <Fragment key={line}>
                 {index > 0 ? <br /> : null}
                 {line}
@@ -39,7 +40,7 @@ export function GameView({ game, locale }: { game: Game; locale: Locale }) {
             ) : (
             <a
               className="buttonPrimary"
-              href={game.playUrl}
+              href={localizedPlayUrl(game, locale)}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -54,6 +55,7 @@ export function GameView({ game, locale }: { game: Game; locale: Locale }) {
             </Link>
           </div>
           {game.shots.length > 0 ? <Screenshots label={text.shotsLabel} shots={screenshots(game, text)} /> : null}
+          {game.id === "horsePedigree" ? <HorseScreenshotCredits locale={locale} /> : null}
         </div>
       </section>
       <section className="contentSection pageWidth" aria-labelledby="maker-note-title">

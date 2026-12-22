@@ -10,6 +10,7 @@ const text = getContent(locale).howToPlay[game.id];
 export const metadata: Metadata = pageMetadata(locale, game.howToPlayRoute, {
   title: text.metaTitle,
   description: text.metaDescription,
+  image: "/ogp/horse-pedigree.png",
 });
 
 export default function HowToPlayPage() {

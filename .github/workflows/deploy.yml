@@ -68,7 +68,7 @@ jobs:
             if (response.status !== 200) return false;
             const html = await response.text();
             const button = html.match(/<a\b[^>]*class="buttonPrimary"[^>]*>/);
-            return !!button && button[0].includes('href="https://hanage.app/games/putt/play/"') &&
+            return !!button && button[0].includes('href="https://hanage.app/games/putt/play/?lang=ja"') &&
               button[0].includes('target="_blank"');
           });
           await retry(origin + '/sitemap.xml', async response =>
@@ -80,7 +80,7 @@ jobs:
             if (response.status !== 200) return false;
             const html = await response.text();
             const button = html.match(/<a\b[^>]*class="buttonPrimary"[^>]*>/);
-            return !!button && button[0].includes('href="https://hanage.app/games/multicolor-sweeper/play/"') &&
+            return !!button && button[0].includes('href="https://hanage.app/games/multicolor-sweeper/play/?lang=ja"') &&
               button[0].includes('target="_blank"');
           });
           await retry('https://www.hanage.app/games/multicolor-sweeper/play/', async response =>

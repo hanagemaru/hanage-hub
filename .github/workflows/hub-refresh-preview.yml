@@ -1,0 +1,43 @@
+name: Hub refresh review preview
+on:
+  push:
+    branches: ['feat/hub-game-refresh-20261222']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit
+      - run: npm run lint
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_PUTT_HUB_PLAY_ENABLED: 'true'
+          NEXT_PUBLIC_SWEEPER_HUB_PLAY_ENABLED: 'true'
+          NEXT_PUBLIC_HORSE_PEDIGREE_PLAY_ENABLED: 'true'
+      - run: node scripts/verify-hub-play-flags.mjs both && node scripts/verify-horse-hub-release.mjs
+      - name: Deploy isolated noindex review site
+        run: |
+          printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > out/_headers
+          cat > wrangler.review.json <<'JSON'
+          {
+            "name": "hanage-hub-review-20261222",
+            "compatibility_date": "2026-08-01",
+            "workers_dev": true,
+            "assets": {
+              "directory": "./out",
+              "html_handling": "auto-trailing-slash",
+              "not_found_handling": "404-page"
+            }
+          }
+          JSON
+          npx wrangler deploy --config wrangler.review.json
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

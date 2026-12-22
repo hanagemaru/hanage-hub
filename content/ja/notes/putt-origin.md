@@ -1,5 +1,5 @@
 ---
-title: Puttを作ったきっかけ
+title: PUTTを作ったきっかけ
 date: 2026-09-27
 game: putt
 ---

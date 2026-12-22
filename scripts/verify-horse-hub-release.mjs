@@ -4,7 +4,15 @@ const read=path=>readFileSync(path,'utf8');
 const url='https://hanage.app/games/horse-pedigree/play/';
 for(const path of ['out/games/horse-pedigree/index.html','out/en/games/horse-pedigree/index.html']){
  const html=read(path);
- assert.match(html,/競走馬血統ならべ/);
+ const heading=html.match(/<h1>(.*?)<\/h1>/s)?.[1]??'';
+ if(path.startsWith('out/en/')){
+  assert.match(heading,/Horse Pedigree Puzzle/);
+  assert.match(heading,/Japanese Racehorse Edition/);
+  assert.match(html,/<title>Horse Pedigree Puzzle — Japanese Racehorse Edition/);
+ }else{
+  assert.match(heading,/競走馬血統ならべ/);
+  assert.doesNotMatch(heading,/Japanese Racehorse Edition/);
+ }
  const play=html.match(/<a\b[^>]*class="buttonPrimary"[^>]*>/);
  assert.ok(play,path+' must have primary Play link');
  assert.ok(play[0].includes('href="'+url+'"'),path+' must point at the released game');

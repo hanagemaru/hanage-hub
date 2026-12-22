@@ -43,11 +43,24 @@ export function rootMetadata(locale: Locale): Metadata {
 export function pageMetadata(
   locale: Locale,
   route: string,
-  { title, description }: { title: string; description?: string },
+  { title, description, image }: { title: string; description?: string; image?: string },
 ): Metadata {
+  const t = getContent(locale);
+  const desc = description ?? t.siteDescription;
+  const images = image ? [{ url: image, width: 1200, height: 630 }] : undefined;
   return {
     title,
-    ...(description ? { description } : {}),
+    description: desc,
     alternates: alternatesFor(locale, route),
+    openGraph: {
+      title, description: desc, url: `${SITE_URL}${localePath(locale, route)}`,
+      siteName: SITE_NAME, locale: t.ogLocale, type: "website",
+      ...(images ? { images } : {}),
+    },
+    twitter: {
+      card: images ? "summary_large_image" : "summary",
+      site: "@hanageapp", creator: "@hanageapp", title, description: desc,
+      ...(image ? { images: [image] } : {}),
+    },
   };
 }

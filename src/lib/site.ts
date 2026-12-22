@@ -86,6 +86,7 @@ export const multicolorSweeper: Game = {
     { src: "/shots/mcs-board.jpg", width: 720, height: 722 },
     { src: "/shots/mcs-blast.jpg", width: 720, height: 720 },
     { src: "/shots/mcs-review.jpg", width: 720, height: 722 },
+    { src: "/shots/mcs-result.jpg", width: 420, height: 840 },
   ],
   artwork: "sweeper",
   issuesUrl: "https://github.com/hanagemaru/multicolor-sweeper/issues",
@@ -94,7 +95,7 @@ export const multicolorSweeper: Game = {
 export const putt: Game = {
   id: "putt",
   slug: "putt",
-  titleLines: ["Putt"],
+  titleLines: ["PUTT"],
   route: "/games/putt/",
   howToPlayRoute: "/games/putt/how-to-play/",
   playUrl: GAME_URLS.putt,
@@ -102,6 +103,7 @@ export const putt: Game = {
     { src: "/shots/putt-aim.jpg", width: 333, height: 720 },
     { src: "/shots/putt-low.jpg", width: 333, height: 720 },
     { src: "/shots/putt-map.jpg", width: 333, height: 720 },
+    { src: "/shots/putt-result.jpg", width: 420, height: 840 },
   ],
   artwork: "putt",
   issuesUrl: "https://github.com/hanagemaru/putt/issues",
@@ -114,7 +116,10 @@ export const horsePedigree: Game = {
   route: "/games/horse-pedigree/",
   howToPlayRoute: "/games/horse-pedigree/how-to-play/",
   playUrl: GAME_URLS.horsePedigree,
-  shots: [],
+  shots: [
+    { src: "/shots/horse-board.jpg", width: 420, height: 840 },
+    { src: "/shots/horse-answer.jpg", width: 420, height: 840 },
+  ],
   artwork: "horse",
   issuesUrl: "https://github.com/hanagemaru/-family-tree-game/issues",
 };
@@ -127,6 +132,14 @@ export function gameTitle(game: Game): string {
   return game.titleLines.join(" ");
 }
 
+/** ページの言語を、日英対応ゲームの初回起動にも渡す。公開URLの切替フラグは維持。 */
+export function localizedPlayUrl(game: Game, locale: "ja" | "en"): string {
+  if (game.id === "horsePedigree") return game.playUrl;
+  const url = new URL(game.playUrl);
+  url.searchParams.set("lang", locale);
+  return url.toString();
+}
+
 export type UpdateKind = "GAME" | "UPDATE" | "SITE";
 
 /**
@@ -136,6 +149,9 @@ export type UpdateKind = "GAME" | "UPDATE" | "SITE";
  * 片方の言語だけ更新される事故を防ぐための仕掛け。
  */
 export type UpdateId =
+  | "putt-x-share"
+  | "horse-pedigree-v7"
+  | "sweeper-x-share"
   | "horse-pedigree-release"
   | "putt-ranking"
   | "putt-four-courses"
@@ -159,6 +175,9 @@ export type UpdateMeta = {
  * トップページの1件も更新情報ページも、ここだけを見る。
  */
 export const updates: UpdateMeta[] = [
+  { id: "putt-x-share", date: "2026-12-18", kind: "UPDATE" },
+  { id: "horse-pedigree-v7", date: "2026-12-16", kind: "UPDATE" },
+  { id: "sweeper-x-share", date: "2026-12-15", kind: "UPDATE" },
   { id: "horse-pedigree-release", date: "2026-11-15", kind: "GAME" },
   { id: "putt-ranking", date: "2026-09-20", kind: "UPDATE" },
   { id: "putt-four-courses", date: "2026-09-19", kind: "UPDATE" },

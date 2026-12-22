@@ -10,6 +10,7 @@ const text = getContent(locale).games[game.id];
 export const metadata: Metadata = pageMetadata(locale, game.route, {
   title: gameTitle(game),
   description: text.metaDescription,
+  image: "/ogp/horse-pedigree.png",
 });
 
 export default function GamePage() {
