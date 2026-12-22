@@ -5,7 +5,7 @@ import { Markdown } from "@/components/Markdown";
 import { Screenshots } from "@/components/Screenshots";
 import { getContent, screenshots, specList } from "@/lib/content";
 import { localePath, type Locale } from "@/lib/i18n";
-import { HUB_PLAY_ENABLED, type Game } from "@/lib/site";
+import { HUB_PLAY_ENABLED, localizedPlayUrl, type Game } from "@/lib/site";
 import { getGameNote, noteRoute } from "@/lib/writing";
 
 export function GameView({ game, locale }: { game: Game; locale: Locale }) {
@@ -39,7 +39,7 @@ export function GameView({ game, locale }: { game: Game; locale: Locale }) {
             ) : (
             <a
               className="buttonPrimary"
-              href={game.playUrl}
+              href={localizedPlayUrl(game, locale)}
               target="_blank"
               rel="noopener noreferrer"
             >

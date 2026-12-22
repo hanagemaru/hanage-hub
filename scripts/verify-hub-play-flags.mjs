@@ -19,11 +19,11 @@ const specs = [
   },
 ];
 for (const game of specs) {
-  for (const path of [`out/games/${game.slug}/index.html`, `out/en/games/${game.slug}/index.html`]) {
+  for (const path of [`out/games/${game.slug}/index.html`, `out/en/games/${game.slug}/index.html`, `out/games/${game.slug}/how-to-play/index.html`, `out/en/games/${game.slug}/how-to-play/index.html`]) {
     const html = readFileSync(path, 'utf8');
     const button = html.match(/<a\b[^>]*class="buttonPrimary"[^>]*>/);
     assert.ok(button, `${path}: primary link missing`);
-    const expected = game.enabled ? game.live : game.old;
+    const expected = (game.enabled ? game.live : game.old) + (path.startsWith("out/en/") ? "?lang=en" : "?lang=ja");
     assert.ok(button[0].includes(`href="${expected}"`), `${path}: wrong game URL`);
     assert.match(button[0], /target="_blank"/, `${path}: games must open in separate tabs`);
     assert.match(button[0], /rel="noopener noreferrer"/, `${path}: secure external navigation`);

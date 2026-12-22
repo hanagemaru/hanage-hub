@@ -136,7 +136,7 @@ export const en: Content = {
         ],
       },
       {
-        heading: "Putt rankings",
+        heading: "PUTT rankings",
         paragraphs: [
           "When you submit a score, we store a per-device anonymous ID, a hash of your credential, your display name, total and per-hole strokes, hole-out information, the speed and direction of each shot, and the submission time. Shot data is used to check for impossible scores. Data is stored in Cloudflare D1.",
           "Raw IP addresses are not stored in the ranking database. A hashed signal is used to limit excessive submissions. Rate-limit data older than 24 hours is removed when a subsequent score is submitted.",
@@ -173,14 +173,14 @@ export const en: Content = {
         paragraphs: [
           "Cloudflare Web Analytics is used on the hub and on production game pages where measurement is enabled. It collects aggregate information such as the pages visited, the referring source, browser and device type, and approximate region.",
           "The service uses no cookies or local storage and creates no identifier that follows a person across devices. The information it collects does not identify individuals.",
-          "Putt, Multicolor Sweeper and Horse Pedigree Puzzle record a temporary visit ID, acquisition category, gameplay progress and measurement time to improve the game.",
+          "PUTT, Multicolor Sweeper and Horse Pedigree Puzzle record a temporary visit ID, acquisition category, gameplay progress and measurement time to improve the game.",
         ],
       },
       {
         heading: "Retention and deletion",
         paragraphs: [
           "Ranking display names and scores are kept for as long as the ranking feature needs them. Access logs are retained according to each hosting provider's own settings and policies.",
-          "In Multicolor Sweeper, delete your display name and records from Settings. In Putt, use \"Delete my records\" on the ranking screen. If you cannot reach that screen, or want to discuss deletion, get in touch through the contact page.",
+          "In Multicolor Sweeper, delete your display name and records from Settings. In PUTT, use \"Delete my records\" on the ranking screen. If you cannot reach that screen, or want to discuss deletion, get in touch through the contact page.",
         ],
       },
       {
@@ -251,11 +251,11 @@ export const en: Content = {
   games: {
     horsePedigree: {
       subtitle: "Connect the bloodlines of famous racehorses",
-      description: "Build a pedigree by placing 12 connected thoroughbreds in their correct generations. Pick a difficulty based on how famous the horses are and race against the clock.",
+      description: "Build a pedigree by placing 12 connected thoroughbreds in their correct generations. Pick a difficulty based on how famous the horses are and race against the clock. The game is currently available in Japanese only.",
       status: null,
       playLabel: "Open the game ↗",
       specs: { price: "Free", content: "12 horses / up to 4 generations", devices: "Phone and desktop" },
-      shotAlts: [],
+      shotAlts: ["The grassy board with blue and pink pedigree cards", "Completed pedigree revealed by giving up"],
       shotsLabel: "Horse pedigree puzzle screenshots",
       metaDescription: "A browser game about thoroughbred pedigrees. Connect 12 horses in a four-generation family tree, with three difficulty modes.",
     },
@@ -270,6 +270,7 @@ export const en: Content = {
         "A 9×9 board with clue numbers split by color",
         "The moment a bomb is opened and the tiles blow apart",
         "The finished board with every bomb revealed",
+        "A sample clear result with the X post button",
       ],
       shotsLabel: "Multicolor Sweeper screenshots",
       metaDescription:
@@ -286,8 +287,9 @@ export const en: Content = {
         "The green and the cup, seen from behind the ball",
         "Reading the slope from a low viewpoint",
         "The map seen from directly above",
+        "A sample nine-hole scorecard with the X post button",
       ],
-      shotsLabel: "Putt screenshots",
+      shotsLabel: "PUTT screenshots",
       metaDescription:
         "Read the slope of the green and choose your aim, then swipe across the screen to swing the putter. The speed of your swipe determines how hard the ball rolls.",
     },
@@ -297,21 +299,22 @@ export const en: Content = {
     horsePedigree: {
       metaTitle: "How to play the Horse Pedigree Puzzle",
       metaDescription: "Connect famous racehorses by parentage, with hints and time penalties.",
-      heroDescription: "Build a 12-horse pedigree by connecting the cards in your hand to related horses.",
+      heroDescription: "Build a 12-horse pedigree by connecting the cards in your hand to related horses. The game itself is currently Japanese-only.",
       backLabel: "Back to game details",
       sections: [
         { heading: "How to play", kind: "steps", steps: [
           { title: "Choose a difficulty", body: "Beginner, Intermediate, or Advanced changes how recognizable the horses are." },
-          { title: "Connect cards", body: "Select a hand card, choose a horse on the board, and identify the relationship. Dragging also works." },
+          { title: "Connect cards", body: "Select a hand card, choose a horse on the board, and identify the relationship (parent, offspring, or sibling). Dragging also works." },
           { title: "Complete all 12 horses", body: "Finish a connected pedigree spanning up to four generations." },
         ] },
         { heading: "Scoring", kind: "list", items: [
           "Your ranked time is play time plus penalties.",
           "Hint: +10 seconds for the name of a connected horse.",
           "Wrong answer: +15 seconds per attempt.",
-          "Automatic placement: +45 seconds total per horse, with no extra hint charge on that horse.",
+          "Give up to reveal the complete pedigree. This ends the run without recording a ranked time or personal best.",
           "The leaderboard has one personal-best entry per player for each difficulty.",
         ] },
+        { heading: "Share your result", kind: "prose", body: "After completing the puzzle, preview your corrected time before posting to X." },
       ],
     },
     multicolorSweeper: {
@@ -364,6 +367,7 @@ export const en: Content = {
           kind: "prose",
           body: "Clear times are ranked in three brackets: 15, 20, and 25 bombs. You choose a display name when submitting a personal best.",
         },
+        { heading: "Share your result", kind: "prose", body: "After clearing the board, preview the time and board image before posting to X." },
         {
           heading: "Add it to your home screen",
           kind: "defs",
@@ -378,9 +382,9 @@ export const en: Content = {
       ],
     },
     putt: {
-      metaTitle: "How to play Putt",
+      metaTitle: "How to play PUTT",
       metaDescription:
-        "How to play Putt: read the green, swing the putter, and sink it in as few strokes as you can.",
+        "How to play PUTT: read the green, swing the putter, and sink it in as few strokes as you can.",
       heroDescription: "Hold your phone vertically and try to get the ball into the cup in as few strokes as possible.",
       backLabel: "Back to the game",
       sections: [
@@ -438,6 +442,7 @@ export const en: Content = {
             "On tour, if you stop mid-round you resume from the start of that hole. Progress in Practice mode is not saved.",
           ],
         },
+        { heading: "Share your result", kind: "prose", body: "After finishing a tour, preview the scorecard before posting to X." },
         {
           heading: "Add it to your home screen",
           kind: "defs",
@@ -454,6 +459,9 @@ export const en: Content = {
   },
 
   updates: {
+    "putt-x-share": { title: "Updated result sharing for PUTT", items: ["Share a tour scorecard with individual hole results", "Preview the image before posting to X"] },
+    "horse-pedigree-v7": { title: "Updated the Horse Pedigree Puzzle", items: ["Refined the grassy board and racehorse cards", "Expanded the puzzle data and reduced repeated horse combinations", "Added a result preview for posting to X"] },
+    "sweeper-x-share": { title: "Updated result sharing for Multicolor Sweeper", items: ["Share an image of the clear time and board on X", "Preview the image before posting"] },
     "horse-pedigree-release": {
       title: "Horse Pedigree Puzzle released",
       items: [
@@ -462,14 +470,14 @@ export const en: Content = {
       ],
     },
     "putt-ranking": {
-      title: "Online rankings for Putt",
+      title: "Online rankings for PUTT",
       items: [
         "Separate rankings for each tour course",
         "Submit a personal best with a display name after nine holes",
       ],
     },
     "putt-four-courses": {
-      title: "Putt's tour is now four courses",
+      title: "PUTT's tour is now four courses",
       items: [
         "Expanded tour mode from three to four courses: BEGINNER / STANDARD / ADVANCED / EXPERT",
         "Adjusted hazards and course widths for each course",
@@ -479,19 +487,19 @@ export const en: Content = {
     "bgm": {
       title: "Music in both games",
       items: [
-        "Added background music to Putt and Multicolor Sweeper",
-        "Updated Putt's stroke sound so it changes with shot strength",
+        "Added background music to PUTT and Multicolor Sweeper",
+        "Updated PUTT's stroke sound so it changes with shot strength",
       ],
     },
     "putt-putters": {
-      title: "Four putters in Putt",
+      title: "Four putters in PUTT",
       items: [
         "Added four putter shapes: pin, blade, mallet, and fang",
         "All four have the same performance",
       ],
     },
     "putt-release": {
-      title: "Putt is out",
+      title: "PUTT is out",
       items: [
         "Released a putting game controlled by swiping",
         "Launched with three courses of nine holes each",

@@ -163,20 +163,45 @@ function PuttScene() {
   );
 }
 
-/** 血統図のカードと父子線。動物や人物の実写画像は使用しない。 */
-function HorsePedigreeScene(){
- return (
-  <svg className="artScene" viewBox="0 0 45 45" aria-hidden="true">
-   <rect width="45" height="45" fill="#e5e9e1"/>
-   <path d="M22.5 15V23M8.5 23H36.5M8.5 23V30M36.5 23V30" fill="none" stroke="#55776C" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-   <rect x="12" y="5" width="21" height="11" rx="2.5" fill="#244A56"/>
-   <rect x="1" y="30" width="16" height="10" rx="2.5" fill="#365A75"/>
-   <rect x="28" y="30" width="16" height="10" rx="2.5" fill="#6E5767"/>
-   <path d="M19 13l-1-4 4-2 3 2 2-1 2 2-1 3h-9z" fill="#DCE3D9"/>
-   <circle cx="22" cy="10" r="0.6" fill="#244A56"/>
-   <path d="M6 36h6M33 36h6" stroke="#DBE8E8" strokeWidth="1.5" strokeLinecap="round"/>
-  </svg>
- );
+/** 実ゲームの芝、父母カード、接続線を小さなタイルでも読めるように再構成。 */
+function HorsePedigreeScene() {
+  const cards = [
+    { x: 12, y: 10, fill: "#dceafa", stroke: "#6296c8", ink: "#345c87" },
+    { x: 72, y: 10, fill: "#f9e1e7", stroke: "#ce8299", ink: "#a15573" },
+    { x: 42, y: 72, fill: "#dceafa", stroke: "#6296c8", ink: "#345c87" },
+  ];
+  const wire = "M30 53V62H90V53M60 62V72";
+  return (
+    <svg className="artScene" viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <linearGradient id="horse-turf" x1="0" y1="0" x2="1" y2="1">
+          <stop stopColor="#3d7844" />
+          <stop offset="1" stopColor="#225330" />
+        </linearGradient>
+        <filter id="horse-grass">
+          <feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch" />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+      </defs>
+      <rect width="120" height="120" fill="url(#horse-turf)" />
+      <rect width="120" height="120" filter="url(#horse-grass)" opacity=".17" />
+      <path d={wire} fill="none" stroke="#123b21" strokeWidth="5.5" strokeLinejoin="round" strokeLinecap="round" />
+      <path d={wire} fill="none" stroke="#f6faf4" strokeWidth="2.8" strokeLinejoin="round" strokeLinecap="round" />
+      <circle cx="60" cy="62" r="3" fill="#ffe08a" stroke="#123b21" strokeWidth="1" />
+      {cards.map(({ x, y, fill, stroke, ink }) => (
+        <g key={x} transform={`translate(${x} ${y})`}>
+          <rect x="1" y="2" width="36" height="43" rx="4" fill="#143921" opacity=".65" />
+          <rect width="36" height="43" rx="4" fill="#fffef7" stroke={stroke} strokeWidth="2" />
+          <rect x="3" y="3" width="30" height="27" rx="2.5" fill={fill} />
+          <g transform="translate(3 1) scale(.23)" fill={ink}>
+            <path d="M34 115C34 91 45 70 61 57L47 50L55 21L67 32L83 19L85 43C103 50 115 68 103 81L86 71L72 85L82 115Z" />
+            <path d="M39 109C22 86 31 62 43 51L48 65L43 90Z" opacity=".5" />
+          </g>
+          <path d="M7 34H29M11 38H25" stroke={ink} strokeWidth="2" strokeLinecap="round" opacity=".75" />
+        </g>
+      ))}
+    </svg>
+  );
 }
 
 const scenes: Record<GameArtworkKind, React.ReactNode> = {

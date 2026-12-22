@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import { GameView } from "@/components/pages/GameView";
 import { getContent } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
-import { gameTitle, horsePedigree as game } from "@/lib/site";
+import { horsePedigree as game } from "@/lib/site";
 
 const locale = "en";
 const text = getContent(locale).games[game.id];
 
 export const metadata: Metadata = pageMetadata(locale, game.route, {
-  title: gameTitle(game),
+  title: "Horse Pedigree Puzzle",
   description: text.metaDescription,
+  image: "/ogp/horse-pedigree.png",
 });
 
 export default function GamePage() {

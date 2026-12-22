@@ -2,7 +2,7 @@ import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { getContent, type HowToSection } from "@/lib/content";
 import { localePath, type Locale } from "@/lib/i18n";
-import { HUB_PLAY_ENABLED, type Game } from "@/lib/site";
+import { HUB_PLAY_ENABLED, localizedPlayUrl, type Game } from "@/lib/site";
 
 function SectionBody({ section }: { section: HowToSection }) {
   switch (section.kind) {
@@ -73,9 +73,9 @@ export function HowToPlayView({ game, locale }: { game: Game; locale: Locale }) 
                 ) : (
                 <a
                   className="buttonPrimary"
-                  href={game.playUrl}
+                  href={localizedPlayUrl(game, locale)}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                 >
                   {gameText.playLabel}
                 </a>

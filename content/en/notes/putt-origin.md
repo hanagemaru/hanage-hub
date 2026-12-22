@@ -1,5 +1,5 @@
 ---
-title: Why I made Putt
+title: Why I made PUTT
 date: 2026-09-27
 game: putt
 ---
