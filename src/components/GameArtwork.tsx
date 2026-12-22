@@ -165,42 +165,27 @@ function PuttScene() {
 
 /** 実ゲームの芝、父母カード、接続線を小さなタイルでも読めるように再構成。 */
 function HorsePedigreeScene() {
-  const cards = [
-    { x: 12, y: 10, fill: "#dceafa", stroke: "#6296c8", ink: "#345c87" },
-    { x: 72, y: 10, fill: "#f9e1e7", stroke: "#ce8299", ink: "#a15573" },
-    { x: 42, y: 72, fill: "#dceafa", stroke: "#6296c8", ink: "#345c87" },
-  ];
-  const wire = "M30 53V62H90V53M60 62V72";
   return (
-    <svg className="artScene" viewBox="0 0 120 120" aria-hidden="true">
+    <svg viewBox="0 0 120 120" className="artScene" aria-hidden="true">
       <defs>
-        <linearGradient id="horse-turf" x1="0" y1="0" x2="1" y2="1">
-          <stop stopColor="#3d7844" />
-          <stop offset="1" stopColor="#225330" />
-        </linearGradient>
-        <filter id="horse-grass">
-          <feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch" />
-          <feColorMatrix type="saturate" values="0" />
-        </filter>
+      <linearGradient id="horse-turf" x1="0" y1="0" x2="100%" y2="100%">
+      <stop stopColor="#3d7844"/>
+      <stop offset="1" stopColor="#225330"/>
+      </linearGradient>
+      <filter id="horse-grass">
+      <feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      </filter>
       </defs>
-      <rect width="120" height="120" fill="url(#horse-turf)" />
-      <rect width="120" height="120" filter="url(#horse-grass)" opacity=".17" />
-      <path d={wire} fill="none" stroke="#123b21" strokeWidth="5.5" strokeLinejoin="round" strokeLinecap="round" />
-      <path d={wire} fill="none" stroke="#f6faf4" strokeWidth="2.8" strokeLinejoin="round" strokeLinecap="round" />
-      <circle cx="60" cy="62" r="3" fill="#ffe08a" stroke="#123b21" strokeWidth="1" />
-      {cards.map(({ x, y, fill, stroke, ink }) => (
-        <g key={x} transform={`translate(${x} ${y})`}>
-          <rect x="1" y="2" width="36" height="43" rx="4" fill="#143921" opacity=".65" />
-          <rect width="36" height="43" rx="4" fill="#fffef7" stroke={stroke} strokeWidth="2" />
-          <rect x="3" y="3" width="30" height="27" rx="2.5" fill={fill} />
-          <g transform="translate(3 1) scale(.23)" fill={ink}>
-            <path d="M34 115C34 91 45 70 61 57L47 50L55 21L67 32L83 19L85 43C103 50 115 68 103 81L86 71L72 85L82 115Z" />
-            <path d="M39 109C22 86 31 62 43 51L48 65L43 90Z" opacity=".5" />
-          </g>
-          <path d="M7 34H29M11 38H25" stroke={ink} strokeWidth="2" strokeLinecap="round" opacity=".75" />
-        </g>
-      ))}
-    </svg>
+      <rect width="120" height="120" fill="url(#horse-turf)"/>
+      <rect width="120" height="120" opacity=".17" filter="url(#horse-grass)"/>
+      <path d="M27 38V48H93V38M60 48V56" fill="none" stroke="#123b21" strokeWidth="6.3" strokeLinejoin="round" strokeLinecap="round"/>
+      <path d="M27 38V48H93V38M60 48V56" fill="none" stroke="#f6faf4" strokeWidth="3.6" strokeLinejoin="round" strokeLinecap="round"/>
+      <rect x="14" y="16" width="26" height="22" rx="5" fill="#dceafa" stroke="#fffef7" strokeWidth="2.6"/>
+      <rect x="80" y="16" width="26" height="22" rx="5" fill="#f9e1e7" stroke="#fffef7" strokeWidth="2.6"/>
+      <rect x="36" y="56" width="48" height="49" rx="5" fill="#dceafa" stroke="#fffef7" strokeWidth="2.6"/>
+      <path d="M34 115C34 91 45 70 61 57L47 50L55 21L67 32L83 19L85 43C103 50 115 68 103 81L86 71L72 85L82 115Z" fill="#345c87" transform="translate(33 53) scale(.43)"/>
+      </svg>
   );
 }
 
