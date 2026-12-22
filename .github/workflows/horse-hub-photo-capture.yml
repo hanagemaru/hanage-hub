@@ -1,0 +1,30 @@
+name: Horse hub photo screenshot artifact
+on:
+  push:
+    branches: ['research/horse-hub-photo-capture-20261222']
+    paths: ['.github/workflows/horse-hub-photo-capture.yml','scripts/capture-horse-photo-review.mjs']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: hanagemaru/-family-tree-game
+          ref: afe02617906bc515c77410749b25b7cd5e4d2fb6
+          path: horse-src
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --package-lock=false playwright@1.57.0
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get install -y fonts-noto-cjk
+      - run: node scripts/capture-horse-photo-review.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: horse-photo-review
+          path: capture-output/
