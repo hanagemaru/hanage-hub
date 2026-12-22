@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { GameArtwork } from "@/components/GameArtwork";
 import { Markdown } from "@/components/Markdown";
+import { HorseScreenshotCredits } from "@/components/pages/HorseScreenshotCredits";
 import { Screenshots } from "@/components/Screenshots";
 import { getContent, screenshots, specList } from "@/lib/content";
 import { localePath, type Locale } from "@/lib/i18n";
@@ -54,6 +55,7 @@ export function GameView({ game, locale, titleLines = game.titleLines }: { game:
             </Link>
           </div>
           {game.shots.length > 0 ? <Screenshots label={text.shotsLabel} shots={screenshots(game, text)} /> : null}
+          {game.id === "horsePedigree" ? <HorseScreenshotCredits locale={locale} /> : null}
         </div>
       </section>
       <section className="contentSection pageWidth" aria-labelledby="maker-note-title">

@@ -600,3 +600,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .makerNoteLink { grid-template-columns: 1fr auto; }
   .makerNoteLink span:first-child { grid-column: 1 / -1; }
 }
+
+.horseScreenshotCredits {
+  margin-top: 0.6rem;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.horseScreenshotCredits summary { cursor: pointer; }
+.horseScreenshotCredits ul { padding-inline-start: 1.25rem; }
