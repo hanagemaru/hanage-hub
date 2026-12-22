@@ -99,7 +99,7 @@ export const en: Content = {
   privacyPage: {
     title: "Privacy Policy",
     description: "How information is handled on hanage.app and in the games published here.",
-    revision: "Effective 13 August 2026. Last updated 15 November 2026.",
+    revision: "Effective 13 August 2026. Last updated 22 December 2026.",
     translationNote:
       "This is a translation provided for convenience. The Japanese version is the authoritative text.",
     sections: [
@@ -174,6 +174,8 @@ export const en: Content = {
           "Cloudflare Web Analytics is used on the hub and on production game pages where measurement is enabled. It collects aggregate information such as the pages visited, the referring source, browser and device type, and approximate region.",
           "The service uses no cookies or local storage and creates no identifier that follows a person across devices. The information it collects does not identify individuals.",
           "PUTT, Multicolor Sweeper and Horse Pedigree Puzzle record a temporary visit ID, acquisition category, gameplay progress and measurement time to improve the game.",
+          "To measure active browsers and return rates, each game uses a randomly generated anonymous browser ID in local storage for up to 90 days. The server stores a hashed ID, a Japan-time date and whether gameplay occurred, for a 90-day reporting window. Visit events have a 30-day reporting window. Older records are deleted on subsequent measurement. These IDs are not linked to ranking accounts or personal data and do not track across devices or sites.",
+          "Open a game URL with ?analytics=off to stop game measurement on that site and remove stored anonymous browser IDs. Use ?analytics=on to resume. This setting applies only to the game's own measurement, not Cloudflare Web Analytics.",
         ],
       },
       {

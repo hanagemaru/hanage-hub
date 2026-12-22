@@ -163,29 +163,11 @@ function PuttScene() {
   );
 }
 
-/** 実ゲームの芝、父母カード、接続線を小さなタイルでも読めるように再構成。 */
+/** Approved Japanese title logo and its parent-child card diagram. */
 function HorsePedigreeScene() {
   return (
-    <svg viewBox="0 0 120 120" className="artScene" aria-hidden="true">
-      <defs>
-      <linearGradient id="horse-turf" x1="0" y1="0" x2="100%" y2="100%">
-      <stop stopColor="#3d7844"/>
-      <stop offset="1" stopColor="#225330"/>
-      </linearGradient>
-      <filter id="horse-grass">
-      <feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/>
-      <feColorMatrix type="saturate" values="0"/>
-      </filter>
-      </defs>
-      <rect width="120" height="120" fill="url(#horse-turf)"/>
-      <rect width="120" height="120" opacity=".17" filter="url(#horse-grass)"/>
-      <path d="M27 38V48H93V38M60 48V56" fill="none" stroke="#123b21" strokeWidth="6.3" strokeLinejoin="round" strokeLinecap="round"/>
-      <path d="M27 38V48H93V38M60 48V56" fill="none" stroke="#f6faf4" strokeWidth="3.6" strokeLinejoin="round" strokeLinecap="round"/>
-      <rect x="14" y="16" width="26" height="22" rx="5" fill="#dceafa" stroke="#fffef7" strokeWidth="2.6"/>
-      <rect x="80" y="16" width="26" height="22" rx="5" fill="#f9e1e7" stroke="#fffef7" strokeWidth="2.6"/>
-      <rect x="36" y="56" width="48" height="49" rx="5" fill="#dceafa" stroke="#fffef7" strokeWidth="2.6"/>
-      <path d="M34 115C34 91 45 70 61 57L47 50L55 21L67 32L83 19L85 43C103 50 115 68 103 81L86 71L72 85L82 115Z" fill="#345c87" transform="translate(33 53) scale(.43)"/>
-      </svg>
+    // eslint-disable-next-line @next/next/no-img-element -- fixed scalable artwork.
+    <img className="artScene" src="/horse-pedigree-icon.svg" alt="" aria-hidden="true" />
   );
 }
 
