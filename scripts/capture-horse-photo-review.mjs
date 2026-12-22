@@ -66,6 +66,8 @@ try{
  return r.abort();
  });
  await page.goto('http://127.0.0.1:'+server.address().port+'/?v7=1&giveup=direct');
+ await page.locator('[data-resume-start]:enabled').waitFor();
+ await page.locator('[data-resume-start]').click();
  await page.locator('body.playing').waitFor();
  const counts=async()=>{
   await page.locator('.horse-photo').evaluateAll(async a=>{for(const x of a)x.loading='eager';await Promise.allSettled(a.map(x=>x.decode()));});
