@@ -173,8 +173,9 @@ export const en: Content = {
         paragraphs: [
           "Cloudflare Web Analytics is used on the hub and on production game pages where measurement is enabled. It collects aggregate information such as the pages visited, the referring source, browser and device type, and approximate region.",
           "The service uses no cookies or local storage and creates no identifier that follows a person across devices. The information it collects does not identify individuals.",
-          "PUTT, Multicolor Sweeper and Horse Pedigree Puzzle record a temporary visit ID, acquisition category, gameplay progress and measurement time to improve the game.",
+          "PUTT, Multicolor Sweeper, Horse Pedigree Puzzle and Thoroughbred Pedigree Puzzle record a temporary visit ID, acquisition category, gameplay progress and measurement time to improve the game.",
           "To measure active browsers and return rates, each game uses a randomly generated anonymous browser ID in local storage for up to 90 days. The server stores a hashed ID, a Japan-time date and whether gameplay occurred, for a 90-day reporting window. Visit events have a 30-day reporting window. Older records are deleted on subsequent measurement. These IDs are not linked to ranking accounts or personal data and do not track across devices or sites.",
+          "The international edition collects its own gameplay analytics only if you choose to allow them. You can change your choice in Analytics settings and play without allowing analytics.",
           "Open a game URL with ?analytics=off to stop game measurement on that site and remove stored anonymous browser IDs. Use ?analytics=on to resume. This setting applies only to the game's own measurement, not Cloudflare Web Analytics.",
         ],
       },
@@ -251,6 +252,16 @@ export const en: Content = {
   },
 
   games: {
+    horsePedigreeInternational: {
+      subtitle: "International thoroughbred pedigrees",
+      description: "Connect 12 thoroughbreds in a pedigree puzzle featuring North America, Europe, Australia and New Zealand. Choose from three regions and three difficulty levels, with 27 puzzles in this English-language beta.",
+      status: "Beta",
+      playLabel: "Open the game ↗",
+      specs: { price: "Free", content: "12 horses / up to 4 generations", devices: "Phone and desktop" },
+      shotAlts: ["Choose a region and difficulty", "Connect color-coded horse cards on the board", "Completed pedigree"],
+      shotsLabel: "International edition screenshots",
+      metaDescription: "Free English-language thoroughbred pedigree puzzle. Connect 12 horses from three racing regions and share your clear time.",
+    },
     horsePedigree: {
       subtitle: "Connect the bloodlines of famous racehorses",
       description: "Build a pedigree by placing 12 connected thoroughbreds in their correct generations. Pick a difficulty based on how famous the horses are and race against the clock. The game is currently available in Japanese only.",
@@ -298,6 +309,21 @@ export const en: Content = {
   },
 
   howToPlay: {
+    horsePedigreeInternational: {
+      metaTitle: "How to play Thoroughbred Pedigree Puzzle",
+      metaDescription: "Choose a racing region, connect related horses, and share your clear time.",
+      heroDescription: "Connect the 12 racehorses in your hand and on the board.",
+      backLabel: "Back to game details",
+      sections: [
+        { heading: "How to play", kind: "steps", steps: [
+          { title: "Choose a region and difficulty", body: "Select North America, Europe, or Australia and New Zealand, then Easy, Normal, or Hard." },
+          { title: "Connect the cards", body: "Drag a hand card onto a related horse, or tap both cards. Choose Parent, Offspring, or Sibling." },
+          { title: "Complete all 12 horses", body: "Blue indicates male, pink female, and teal gelding. Pinch or use the board buttons to zoom." },
+        ] },
+        { heading: "Time and hints", kind: "list", items: ["Your score is play time plus penalties.", "A hint adds 10 seconds; a wrong answer adds 15 seconds.", "Give up reveals the full pedigree without recording a personal best."] },
+        { heading: "Share your result", kind: "prose", body: "After clearing the puzzle, preview a result card and post it to X. Personal bests stay on your device. This beta has no online leaderboard or horse photos." },
+      ],
+    },
     horsePedigree: {
       metaTitle: "How to play the Horse Pedigree Puzzle",
       metaDescription: "Connect famous racehorses by parentage, with hints and time penalties.",
@@ -461,6 +487,7 @@ export const en: Content = {
   },
 
   updates: {
+    "horse-pedigree-international-release": { title: "Thoroughbred Pedigree Puzzle released", items: ["English-language beta with 27 puzzles across three racing regions and levels", "Share results on X with a preview card"] },
     "putt-x-share": { title: "Updated result sharing for PUTT", items: ["Share a tour scorecard with individual hole results", "Preview the image before posting to X"] },
     "horse-pedigree-v7": { title: "Updated the Horse Pedigree Puzzle", items: ["Refined the grassy board and racehorse cards", "Expanded the puzzle data and reduced repeated horse combinations", "Added a result preview for posting to X"] },
     "sweeper-x-share": { title: "Updated result sharing for Multicolor Sweeper", items: ["Share an image of the clear time and board on X", "Preview the image before posting"] },
