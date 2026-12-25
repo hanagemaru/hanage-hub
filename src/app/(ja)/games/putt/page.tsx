@@ -10,7 +10,7 @@ const text = getContent(locale).games[game.id];
 export const metadata: Metadata = pageMetadata(locale, game.route, {
   title: gameTitle(game),
   description: text.metaDescription,
-  image: "https://hanage.app/games/putt/play/ogp.png",
+  image: "/ogp/putt.png",
 });
 
 export default function GamePage() {
