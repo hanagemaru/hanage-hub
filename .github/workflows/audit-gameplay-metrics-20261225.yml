@@ -1,0 +1,70 @@
+name: Private aggregate gameplay audit (read only)
+on:
+  push:
+    branches: [audit/gameplay-metrics-20261225]
+    paths: [.github/workflows/audit-gameplay-metrics-20261225.yml]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Aggregate anonymous game metrics (encrypted)
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os,json,urllib.request,urllib.error,time,secrets,base64,subprocess,tempfile
+          from datetime import datetime,timezone
+          now=int(time.time()*1000)
+          dbs=[('putt','e86f3491-0b57-404d-8662-bb8628803b5d','first_shot','round_complete'),('sweeper','bae4d381-409e-44e2-b76f-953b397f2be1','first_cell_open',None),('horse','5272fcd6-f227-424d-b6f5-f3d5959c2206','start','complete')]
+          account=os.environ['CLOUDFLARE_ACCOUNT_ID']
+          token=os.environ['CLOUDFLARE_API_TOKEN']
+          def query(db,sql):
+              if not sql.lstrip().upper().startswith(('SELECT ','WITH ')) or ';' in sql:
+                  raise RuntimeError('read-only guard')
+              url=f'https://api.cloudflare.com/client/v4/accounts/{account}/d1/database/{db}/query'
+              request=urllib.request.Request(url,data=json.dumps({'sql':sql}).encode(),headers={'Authorization':'Bearer '+token,'Content-Type':'application/json'},method='POST')
+              try:
+                  with urllib.request.urlopen(request,timeout=30) as res: data=json.load(res)
+              except urllib.error.HTTPError as e: raise RuntimeError('HTTP '+str(e.code)) from None
+              if not data.get('success') or not data.get('result') or not data['result'][0].get('success'): raise RuntimeError('D1 query failed')
+              return data['result'][0].get('results',[])
+          report={'asof_utc':datetime.fromtimestamp(now/1000,timezone.utc).isoformat(),'games':{}}
+          for name,db,start,complete in dbs:
+              item={}
+              report['games'][name]=item
+              fields=f"COUNT(DISTINCT CASE WHEN event='visit' THEN session_id END) visits,COUNT(DISTINCT CASE WHEN event='{start}' THEN session_id END) started,COUNT(DISTINCT CASE WHEN event<>'visit' THEN session_id END) played"
+              if complete: fields+=f",COUNT(DISTINCT CASE WHEN event='{complete}' THEN session_id END) finished"
+              if name=='horse': fields+=",COUNT(DISTINCT CASE WHEN event='complete' AND outcome='clear' THEN session_id END) cleared"
+              try:
+                  item['periods']={}
+                  for label,lower,upper in [('24h',1,0),('7d',7,0),('previous7d',14,7),('30d',30,0)]:
+                      item['periods'][label]=query(db,f'SELECT {fields} FROM gameplay_events WHERE received_at >= {now-lower*86400000} AND received_at < {now-upper*86400000}')[0]
+                  item['days']=query(db,f"SELECT date(received_at/1000,'unixepoch','+9 hours') AS day,{fields} FROM gameplay_events WHERE received_at >= {now-15*86400000} AND received_at < {now} GROUP BY day ORDER BY day")
+                  item['sources']={}
+                  for days in (7,30):
+                      item['sources'][str(days)]=query(db,f'SELECT source,{fields} FROM gameplay_events WHERE received_at >= {now-days*86400000} AND received_at < {now} GROUP BY source ORDER BY visits DESC')
+              except Exception as e: item['events_error']=str(e) if isinstance(e,RuntimeError) else type(e).__name__
+              try:
+                  clock="SELECT CAST((unixepoch('now')+32400)/86400 AS INTEGER) AS today"
+                  item['browser_daily']=query(db,"SELECT date(day_jst*86400,'unixepoch') day,COUNT(*) visitors,SUM(played) players FROM gameplay_daily_activity GROUP BY day_jst ORDER BY day_jst")
+                  item['browser_metrics']=query(db,f"""
+          WITH clock AS ({clock}), played AS (SELECT visitor_hash,day_jst FROM gameplay_daily_activity,clock WHERE played=1 AND day_jst BETWEEN today-89 AND today), first_seen AS (SELECT visitor_hash,MIN(day_jst) AS first_day FROM played GROUP BY visitor_hash), weekly AS (SELECT DISTINCT visitor_hash FROM played,clock WHERE day_jst>=today-6), cohorts AS (SELECT f.visitor_hash,f.first_day, EXISTS(SELECT 1 FROM played p WHERE p.visitor_hash=f.visitor_hash AND p.day_jst=f.first_day+1) AS d1, EXISTS(SELECT 1 FROM played p WHERE p.visitor_hash=f.visitor_hash AND p.day_jst=f.first_day+7) AS d7 FROM first_seen f)
+          SELECT (SELECT COUNT(DISTINCT visitor_hash) FROM played,clock WHERE day_jst=today) dau_today,(SELECT COUNT(DISTINCT visitor_hash) FROM played,clock WHERE day_jst=today-1) dau_yesterday,(SELECT COUNT(*) FROM weekly) wau,(SELECT COUNT(DISTINCT visitor_hash) FROM played,clock WHERE day_jst>=today-29) mau,(SELECT COUNT(*) FROM weekly w JOIN first_seen f USING(visitor_hash),clock WHERE f.first_day<today-6) returning_wau,(SELECT COUNT(*) FROM cohorts,clock WHERE first_day BETWEEN today-30 AND today-2) d1_eligible,(SELECT ROUND(100.0*AVG(d1),1) FROM cohorts,clock WHERE first_day BETWEEN today-30 AND today-2) d1_pct,(SELECT COUNT(*) FROM cohorts,clock WHERE first_day BETWEEN today-30 AND today-8) d7_eligible,(SELECT ROUND(100.0*AVG(d7),1) FROM cohorts,clock WHERE first_day BETWEEN today-30 AND today-8) d7_pct
+          """)[0]
+                  item['repeat_observed']=query(db,"SELECT COUNT(*) AS unique_players, COALESCE(SUM(days>1),0) AS multi_day_players FROM (SELECT visitor_hash,COUNT(*) AS days FROM gameplay_daily_activity WHERE played=1 GROUP BY visitor_hash)")[0]
+              except Exception as e: item['daily_error']=str(e) if isinstance(e,RuntimeError) else type(e).__name__
+          with tempfile.TemporaryDirectory() as tmp:
+              keypath=tmp+'/public.pem'
+              open(keypath,'w').write("-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxPEuWwDzCyvP72NXqkXS\nfD1rFdr44rj9/XHIDrhX4A1S8670Gvla3cBkOKylxm4MGXPBBjl5Z60mOx25ajGQ\nisZCrZj39s0hhwMI474YNYldhmx/KHvnmEPypnzpd8EBhOQ0Hl/x6ehB8yuhx7sF\nWWXeCWGstZYlVwV7vv0/8NmXofAEB0V7+BYC3bnKb45Z21mrzPSAQTiSwNn4zM2I\n2QDIJY7+SvVxibuEKxw4RUESYQNAhJmJHgQll9uaheYkCW1KbO98d54SxroZUIq0\nZBAFDPrAv6hpXQU0sBnL2Tbot/S6xqERG8ilnRHjFC6GXWto7WeQdung0D3RtCAp\nDQIDAQAB\n-----END PUBLIC KEY-----")
+              pw=secrets.token_hex(32)
+              encrypted_key=subprocess.run(['openssl','pkeyutl','-encrypt','-pubin','-inkey',keypath,'-pkeyopt','rsa_padding_mode:oaep','-pkeyopt','rsa_oaep_md:sha256'],input=pw.encode(),check=True,capture_output=True).stdout
+              enc=subprocess.run(['openssl','enc','-aes-256-cbc','-pbkdf2','-salt','-pass','stdin'],input=(pw+'\n'+json.dumps(report,separators=(',',':'))).encode(),check=True,capture_output=True).stdout
+              print('AUDIT_KEY='+base64.b64encode(encrypted_key).decode())
+              print('AUDIT_DATA='+base64.b64encode(enc).decode())
+          PY
