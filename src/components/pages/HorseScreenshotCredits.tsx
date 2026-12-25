@@ -75,10 +75,110 @@ const photos = [
   }
 ];
 
-/** Credits for every Commons photo visible in the two static game screenshots. */
+const ogpPhotos = [
+  {
+    "name": "ディープインパクト",
+    "filename": "Deep Impact(horse)20060430R1.jpg",
+    "artist": "Goki ( talk )",
+    "license": "CC BY-SA 3.0",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Deep_Impact(horse)20060430R1.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "name": "キズナ",
+    "filename": "Kizuna IMG 7021-2 20140406.JPG",
+    "artist": "Ogiyoshisan",
+    "license": "CC BY 3.0",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Kizuna_IMG_7021-2_20140406.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  {
+    "name": "コントレイル",
+    "filename": "Contrail 2019 hopeful stakes honbaba nyujyou.jpg",
+    "artist": "OKfarm",
+    "license": "CC BY-SA 4.0",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Contrail_2019_hopeful_stakes_honbaba_nyujyou.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "name": "ジェンティルドンナ",
+    "filename": "Gentildonna20120408(1).jpg",
+    "artist": "Cake6 ( talk )",
+    "license": "CC BY-SA 3.0",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Gentildonna20120408(1).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "name": "サトノダイヤモンド",
+    "filename": "Satono Diamond IMG 4503r 20160207.JPG",
+    "artist": "Ogiyoshisan",
+    "license": "CC BY-SA 4.0",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Satono_Diamond_IMG_4503r_20160207.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "name": "サンデーサイレンス",
+    "filename": "Sundaysilence.jpg",
+    "artist": "はのい",
+    "license": "CC BY-SA 3.0",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Sundaysilence.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "name": "ウインドインハーヘア",
+    "filename": "Wind in Her Hair 20140803.JPG",
+    "artist": "Skythree",
+    "license": "CC BY-SA 4.0",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Wind_in_Her_Hair_20140803.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "name": "ブラックタイド",
+    "filename": "B・taido.JPG",
+    "artist": "dora1977",
+    "license": "Public domain",
+    "filePage": "https://commons.wikimedia.org/wiki/File:B%E3%83%BBtaido.JPG",
+    "licenseUrl": null
+  },
+  {
+    "name": "ハーツクライ",
+    "filename": "Heart's Cry 20051225P01.jpg",
+    "artist": "Goki",
+    "license": "CC BY-SA 3.0",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Heart%27s_Cry_20051225P01.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "name": "ステイゴールド",
+    "filename": "Stay Gold 19991226P1.jpg",
+    "artist": "Goki",
+    "license": "CC BY-SA 3.0",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Stay_Gold_19991226P1.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "name": "キタサンブラック",
+    "filename": "Kitasan-Black IMG 7729r R 20151025.JPG",
+    "artist": "Ogiyoshisan",
+    "license": "CC BY-SA 4.0",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Kitasan-Black_IMG_7729r_R_20151025.JPG",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "name": "オルフェーヴル",
+    "filename": "Orfevre20111225(2).jpg",
+    "artist": "Cake6 ( talk )",
+    "license": "CC BY-SA 3.0",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Orfevre20111225(2).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  }
+];
+
+/** Credits for the game screenshots and fixed social sharing image. */
 export function HorseScreenshotCredits({ locale }: { locale: Locale }) {
   const ja = locale === "ja";
   return (
+    <>
     <details className="horseScreenshotCredits">
       <summary>{ja ? "スクリーンショットの写真出典・ライセンス" : "Screenshot photo credits and licenses"}</summary>
       <p>{ja ? "写真はWikimedia Commonsから。カード内で縮小・切り抜きをしています。写真部分は各リンク先のライセンスに従い、加工された写真を含むスクリーンショットはCC BY-SA 4.0で提供します（ゲームのプログラムは対象外）。" : "Photos from Wikimedia Commons, resized and cropped within the cards. The photos retain their listed licenses; screenshots containing the adapted photographs are available under CC BY-SA 4.0 (excluding the game software)." }{" "}<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
@@ -88,5 +188,15 @@ export function HorseScreenshotCredits({ locale }: { locale: Locale }) {
         ))}
       </ul>
     </details>
+    <details className="horseScreenshotCredits" id="ogp-photo-credits">
+      <summary>{ja ? "OGP画像の写真出典・ライセンス" : "Social sharing image photo credits and licenses"}</summary>
+      <p>{ja ? "Wikimedia Commonsの写真を縮小・切り抜きして使用しています。各写真は記載のライセンスに従い、OGP画像全体はCC BY-SA 4.0で提供します（ゲームのプログラムは対象外）。" : "Photos from Wikimedia Commons are resized and cropped. Each photo follows its listed license; the social sharing image is available under CC BY-SA 4.0 (excluding the game software)."}{" "}<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>{" · "}<a href="/ogp/horse-pedigree.png">{ja ? "OGP画像" : "Social sharing image"}</a></p>
+      <ul>
+        {ogpPhotos.map((photo) => (
+          <li key={photo.filePage}><a href={photo.filePage}>{ja ? photo.name : photo.filename}</a>{" — "}{photo.artist} · {photo.licenseUrl ? <a href={photo.licenseUrl}>{photo.license}</a> : photo.license}</li>
+        ))}
+      </ul>
+    </details>
+    </>
   );
 }
