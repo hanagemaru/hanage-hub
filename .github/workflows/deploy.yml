@@ -17,12 +17,22 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - run: npm ci --no-audit
       - run: npm run lint
+      - name: Verify international game before listing it
+        run: node scripts/verify-international-hub-release.mjs game
       # リポジトリ変数 CF_BEACON_TOKEN を設定すると Cloudflare Web Analytics のビーコンが入る。
       # 未設定ならビーコンは出力されない。
       # 同様に ADSENSE_CLIENT_ID を設定すると AdSense のスクリプトが入る。
-      - run: npm run build
+      - name: Build hub and refresh font subsets
+        run: |
+          npm run build
+          python -m pip install fonttools brotli
+          bash scripts/build-fonts.sh
+          npm run build
         env:
           NEXT_PUBLIC_CF_BEACON_TOKEN: ${{ vars.CF_BEACON_TOKEN }}
           NEXT_PUBLIC_ADSENSE_CLIENT_ID: ${{ vars.ADSENSE_CLIENT_ID }}
@@ -33,8 +43,11 @@ jobs:
           NEXT_PUBLIC_SWEEPER_HUB_PLAY_ENABLED: ${{ vars.SWEEPER_HUB_PLAY_ENABLED || 'true' }}
           # The horse Worker + isolated D1 were deployed and fully verified on 2026-11-15.
           NEXT_PUBLIC_HORSE_PEDIGREE_PLAY_ENABLED: 'true'
+          NEXT_PUBLIC_HORSE_PEDIGREE_INTERNATIONAL_PLAY_ENABLED: 'true'
       - name: Check published link target and sitemap at build time
         run: node scripts/verify-hub-play-flags.mjs both
+      - name: Verify international hub built links
+        run: node scripts/verify-international-hub-release.mjs built
       - name: Verify horse game release links before touching the live hub
         run: node scripts/verify-horse-hub-release.mjs
       - name: Deploy to Cloudflare Workers
@@ -122,6 +135,8 @@ jobs:
           await retry(origin+'/games/horse-pedigree/play/api/health',async res=>res.ok&&(await res.json()).ok===true);
           console.log('HORSE_HUB_LIVE_RELEASE_SUCCESS: Japanese/English landing/how-to, catalog, game URL, sitemap, www redirect, D1 API');
           NODE
+      - name: Verify international live hub links
+        run: node scripts/verify-international-hub-release.mjs live
       # リポジトリ変数 HUB_SMOKE_URL を設定すると、公開URLの生存確認を行う。
       - name: Smoke test
         if: vars.HUB_SMOKE_URL != ''

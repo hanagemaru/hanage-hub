@@ -15,6 +15,7 @@
 - Multicolor Sweeper（正式プレイURL・公開済み）: https://hanage.app/games/multicolor-sweeper/play/
 - Multicolor Sweeper（旧URL・利用継続）: https://mcsweeper.hanage.app/
 - 競走馬血統ならべ（正式プレイURL・公開済み）: https://hanage.app/games/horse-pedigree/play/
+- Thoroughbred Pedigree Puzzle（海外版ベータ）: https://hanage.app/games/horse-pedigree-international/play/
 
 The catalog's game URLs are selected in `src/lib/site.ts` (`GAME_URLS`) using per-game release flags. Do not enable a new path before its independent Worker, assets, API and shared ranking D1 have been verified in production. All three games are live at their same-domain play paths. Putt and Multicolor Sweeper retain their old subdomains and share each game's ranking D1 across the two origins; horse pedigree has its own D1. Old subdomains stay playable and must not be forcibly redirected. See [current status](docs/PROJECT_STATUS.md).
 

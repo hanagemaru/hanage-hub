@@ -14,6 +14,7 @@ const routes = [
   "/games/putt/",
   "/games/putt/how-to-play/",
   ...(HUB_PLAY_ENABLED.horsePedigree ? ["/games/horse-pedigree/", "/games/horse-pedigree/how-to-play/"] : []),
+  ...(HUB_PLAY_ENABLED.horsePedigreeInternational ? ["/games/horse-pedigree-international/", "/games/horse-pedigree-international/how-to-play/"] : []),
   "/notes/",
   ...getNotes("ja").map((note) => noteRoute(note.slug)),
   "/updates/",
@@ -32,6 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...(HUB_PLAY_ENABLED.putt ? [HUB_PLAY_ROUTES.putt] : []),
     ...(HUB_PLAY_ENABLED.multicolorSweeper ? [HUB_PLAY_ROUTES.multicolorSweeper] : []),
     ...(HUB_PLAY_ENABLED.horsePedigree ? [HUB_PLAY_ROUTES.horsePedigree] : []),
+    ...(HUB_PLAY_ENABLED.horsePedigreeInternational ? [HUB_PLAY_ROUTES.horsePedigreeInternational] : []),
   ];
   return [
     ...locales.flatMap((locale) =>

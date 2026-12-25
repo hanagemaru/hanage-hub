@@ -35,7 +35,7 @@ export function GameView({ game, locale, titleLines = game.titleLines }: { game:
             ))}
           </div>
           <div className="buttonRow">
-            {game.id === "horsePedigree" && !HUB_PLAY_ENABLED.horsePedigree ? (
+            {(game.id === "horsePedigree" && !HUB_PLAY_ENABLED.horsePedigree) || (game.id === "horsePedigreeInternational" && !HUB_PLAY_ENABLED.horsePedigreeInternational) ? (
               <span className="buttonSecondary">公開準備中</span>
             ) : (
             <a

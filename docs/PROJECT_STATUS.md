@@ -1,5 +1,11 @@
 # Project status
 
+## 2026-12-25: Thoroughbred Pedigree Puzzle international beta
+
+- Independent English-language game: `https://hanage.app/games/horse-pedigree-international/play/`, release source branch `release/international-pedigree` in `hanagemaru/-family-tree-game`. 27 replay-validated puzzles, three regions and three levels. Personal bests are local; no online ranking or individual horse photographs.
+- Separate Worker `horse-pedigree-international` and D1 `horse-pedigree-international-analytics` using optional consent and game-scoped IDs. No changes to the Japanese game or advertisement settings. Fixed content-hashed OGP and dynamic result cards, English X posting preview, real screenshot assets. Hub deploy is gated on live game asset and link verification.
+- Japanese/English introductions and how-to pages, catalog tile, update entry, sitemap, canonical play path and www redirect. The workflow verifies the live game before listing it; deployment result is recorded in the release workflow. Photos and additional verified data are a subsequent project.
+
 ## 2026-12-22: 3ゲームの現行仕様との整合性レビュー
 
 - 確認対象の main: ハブ `41c6bc6`、PUTT `fefb66f`、Multicolor Sweeper `1479076`、競走馬血統ならべ `afe0261`。各ゲームの公開URL・旧URL（PUTT/Sweeper）を維持。

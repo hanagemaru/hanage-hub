@@ -1,4 +1,4 @@
-import type { GameArtworkKind } from "@/lib/site";
+import { GAME_URLS, type GameArtworkKind } from "@/lib/site";
 import { spriteRects } from "./pixel";
 
 // 色は各ゲーム本体の定義に合わせている。
@@ -175,6 +175,8 @@ const scenes: Record<GameArtworkKind, React.ReactNode> = {
   sweeper: <SweeperScene />,
   putt: <PuttScene />,
   horse: <HorsePedigreeScene />,
+  // eslint-disable-next-line @next/next/no-img-element -- square art from the independently deployed game.
+  horseInternational: <img className="artScene" src={GAME_URLS.horsePedigreeInternational + "tile.png"} alt="" aria-hidden="true" />,
 };
 
 export function GameArtwork({
