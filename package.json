@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/ogp-version.mjs out public/ogp/horse-pedigree.png=/ogp/horse-pedigree.png public/ogp/putt.png=/ogp/putt.png public/ogp/multicolor-sweeper.png=/ogp/multicolor-sweeper.png -- next build",
     "start": "next start",
     "lint": "eslint",
     "deploy": "wrangler deploy"

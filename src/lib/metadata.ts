@@ -47,7 +47,9 @@ export function pageMetadata(
 ): Metadata {
   const t = getContent(locale);
   const desc = description ?? t.siteDescription;
-  const images = image ? [{ url: image, width: 1200, height: 630 }] : undefined;
+  const versions = JSON.parse(process.env.HANAGE_FIXED_OGP_MAP || "{}") as Record<string, string>;
+  const versionedImage = image ? (versions[image] ?? image) : undefined;
+  const images = versionedImage ? [{ url: versionedImage, width: 1200, height: 630 }] : undefined;
   return {
     title,
     description: desc,
@@ -60,7 +62,7 @@ export function pageMetadata(
     twitter: {
       card: images ? "summary_large_image" : "summary",
       site: "@hanageapp", creator: "@hanageapp", title, description: desc,
-      ...(image ? { images: [image] } : {}),
+      ...(versionedImage ? { images: [versionedImage] } : {}),
     },
   };
 }
