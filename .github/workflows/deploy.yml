@@ -17,6 +17,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - run: npm ci --no-audit
       - run: npm run lint
       - name: Verify international game before listing it
@@ -27,7 +30,7 @@ jobs:
       - name: Build hub and refresh font subsets
         run: |
           npm run build
-          python -m pip install --user fonttools brotli
+          python -m pip install fonttools brotli
           bash scripts/build-fonts.sh
           npm run build
         env:
