@@ -1,0 +1,29 @@
+name: International hub release check
+on:
+  push:
+    branches: ['feat/horse-pedigree-international-release']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: international-hub-release-check
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit
+      - run: npm run lint
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_PUTT_HUB_PLAY_ENABLED: 'true'
+          NEXT_PUBLIC_SWEEPER_HUB_PLAY_ENABLED: 'true'
+          NEXT_PUBLIC_HORSE_PEDIGREE_PLAY_ENABLED: 'true'
+          NEXT_PUBLIC_HORSE_PEDIGREE_INTERNATIONAL_PLAY_ENABLED: 'true'
+      - run: node scripts/verify-hub-play-flags.mjs both
+      - run: node scripts/verify-international-hub-release.mjs built
