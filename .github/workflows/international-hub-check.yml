@@ -27,3 +27,12 @@ jobs:
           NEXT_PUBLIC_HORSE_PEDIGREE_INTERNATIONAL_PLAY_ENABLED: 'true'
       - run: node scripts/verify-hub-play-flags.mjs both
       - run: node scripts/verify-international-hub-release.mjs built
+      - name: Check mobile and desktop page layouts
+        run: |
+          npm install --no-save --package-lock=false playwright@1.57.0
+          npx playwright install --with-deps chromium
+          node scripts/check-international-layout.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: international-hub-layouts
+          path: hub-layout-output/
