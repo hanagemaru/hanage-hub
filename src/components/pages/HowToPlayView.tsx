@@ -68,7 +68,7 @@ export function HowToPlayView({ game, locale }: { game: Game; locale: Locale }) 
                 <Link className="buttonSecondary" href={localePath(locale, game.route)}>
                   {text.backLabel}
                 </Link>
-                {game.id === "horsePedigree" && !HUB_PLAY_ENABLED.horsePedigree ? (
+                {(game.id === "horsePedigree" && !HUB_PLAY_ENABLED.horsePedigree) || (game.id === "horsePedigreeInternational" && !HUB_PLAY_ENABLED.horsePedigreeInternational) ? (
                  <span className="buttonSecondary">Coming soon</span>
                 ) : (
                 <a
