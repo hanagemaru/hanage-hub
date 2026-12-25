@@ -11,6 +11,7 @@
 | Multicolor Sweeper | `hanagemaru/multicolor-sweeper` | 公開中 |
 | Putt | `hanagemaru/putt` | 公開中 |
 | 競走馬血統ならべ | `hanagemaru/-family-tree-game` | 公開中 |
+| Thoroughbred Pedigree Puzzle | `hanagemaru/-family-tree-game` (`release/international-pedigree`) | 英語版ベータ |
 
 Gradient Sweeper is **not** published on this hub. Its pages and links were removed on 2026-09-04.
 
@@ -28,6 +29,8 @@ Gradient Sweeper is **not** published on this hub. Its pages and links were remo
 | Putt legacy game (still playable) | `https://putt.hanage.app/` |
 | 競走馬血統ならべ introduction | `https://hanage.app/games/horse-pedigree/` |
 | 競走馬血統ならべ game (**published**) | `https://hanage.app/games/horse-pedigree/play/` |
+| Thoroughbred Pedigree Puzzle introduction | `https://hanage.app/games/horse-pedigree-international/` |
+| Thoroughbred Pedigree Puzzle play | `https://hanage.app/games/horse-pedigree-international/play/` |
 
 The catalog's play URLs live in `src/lib/site.ts` (`GAME_URLS`) and are guarded by per-game release flags. Do not switch a flag or add a play URL to the sitemap until its production route is verified. The root domain is the canonical origin for new app paths; www app paths must redirect to the root to avoid duplicate localStorage identities.
 
