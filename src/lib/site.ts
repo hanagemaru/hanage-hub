@@ -1,7 +1,7 @@
-export type GameArtworkKind = "sweeper" | "putt" | "horse";
+export type GameArtworkKind = "sweeper" | "putt" | "horse" | "horseInternational";
 
 /** 作品の識別子。文章側もこのキーで引く */
-export type GameId = "multicolorSweeper" | "putt" | "horsePedigree";
+export type GameId = "multicolorSweeper" | "putt" | "horsePedigree" | "horsePedigreeInternational";
 
 /**
  * 紹介ページに並べる実画面。ファイルは public/shots/ に置く。
@@ -49,12 +49,14 @@ export const HUB_PLAY_ROUTES = {
   multicolorSweeper: "/games/multicolor-sweeper/play/",
   putt: "/games/putt/play/",
   horsePedigree: "/games/horse-pedigree/play/",
+  horsePedigreeInternational: "/games/horse-pedigree-international/play/",
 } as const;
 
 export const HUB_PLAY_ENABLED = {
   multicolorSweeper: process.env.NEXT_PUBLIC_SWEEPER_HUB_PLAY_ENABLED === "true",
   putt: process.env.NEXT_PUBLIC_PUTT_HUB_PLAY_ENABLED === "true",
   horsePedigree: process.env.NEXT_PUBLIC_HORSE_PEDIGREE_PLAY_ENABLED === "true",
+  horsePedigreeInternational: process.env.NEXT_PUBLIC_HORSE_PEDIGREE_INTERNATIONAL_PLAY_ENABLED === "true",
 } as const;
 
 export const GAME_URLS = {
@@ -65,6 +67,7 @@ export const GAME_URLS = {
     ? `https://hanage.app${HUB_PLAY_ROUTES.putt}`
     : "https://putt.hanage.app/",
   horsePedigree: `https://hanage.app${HUB_PLAY_ROUTES.horsePedigree}`,
+  horsePedigreeInternational: `https://hanage.app${HUB_PLAY_ROUTES.horsePedigreeInternational}`,
 } as const;
 
 /** 運営者情報。about と contact はここを参照する */
@@ -124,8 +127,24 @@ export const horsePedigree: Game = {
   issuesUrl: "https://github.com/hanagemaru/-family-tree-game/issues",
 };
 
-/** 新しいゲームは専用Workerの本番配信とランキングAPI確認後だけ掲載。 */
-export const games: Game[] = [multicolorSweeper, putt, ...(HUB_PLAY_ENABLED.horsePedigree?[horsePedigree]:[])];
+export const horsePedigreeInternational: Game = {
+  id: "horsePedigreeInternational",
+  slug: "horse-pedigree-international",
+  titleLines: ["Thoroughbred", "Pedigree Puzzle"],
+  route: "/games/horse-pedigree-international/",
+  howToPlayRoute: "/games/horse-pedigree-international/how-to-play/",
+  playUrl: GAME_URLS.horsePedigreeInternational,
+  shots: [
+    { src: GAME_URLS.horsePedigreeInternational + "home.jpg", width: 420, height: 840 },
+    { src: GAME_URLS.horsePedigreeInternational + "board.jpg", width: 420, height: 840 },
+    { src: GAME_URLS.horsePedigreeInternational + "answer.jpg", width: 420, height: 840 },
+  ],
+  artwork: "horseInternational",
+  issuesUrl: "https://github.com/hanagemaru/-family-tree-game/issues",
+};
+
+/** 新しいゲームは専用Workerの本番配信と必要なAPI確認後だけ掲載。 */
+export const games: Game[] = [multicolorSweeper, putt, ...(HUB_PLAY_ENABLED.horsePedigree?[horsePedigree]:[]), ...(HUB_PLAY_ENABLED.horsePedigreeInternational?[horsePedigreeInternational]:[])];
 
 /** 題名。改行位置から組み立てるので、二重に持たない */
 export function gameTitle(game: Game): string {
@@ -134,7 +153,7 @@ export function gameTitle(game: Game): string {
 
 /** ページの言語を、日英対応ゲームの初回起動にも渡す。公開URLの切替フラグは維持。 */
 export function localizedPlayUrl(game: Game, locale: "ja" | "en"): string {
-  if (game.id === "horsePedigree") return game.playUrl;
+  if (game.id === "horsePedigree" || game.id === "horsePedigreeInternational") return game.playUrl;
   const url = new URL(game.playUrl);
   url.searchParams.set("lang", locale);
   return url.toString();
@@ -149,6 +168,7 @@ export type UpdateKind = "GAME" | "UPDATE" | "SITE";
  * 片方の言語だけ更新される事故を防ぐための仕掛け。
  */
 export type UpdateId =
+  | "horse-pedigree-international-release"
   | "putt-x-share"
   | "horse-pedigree-v7"
   | "sweeper-x-share"
@@ -175,6 +195,7 @@ export type UpdateMeta = {
  * トップページの1件も更新情報ページも、ここだけを見る。
  */
 export const updates: UpdateMeta[] = [
+  ...(HUB_PLAY_ENABLED.horsePedigreeInternational ? [{ id: "horse-pedigree-international-release", date: "2026-12-25", kind: "GAME" } as const] : []),
   { id: "putt-x-share", date: "2026-12-18", kind: "UPDATE" },
   { id: "horse-pedigree-v7", date: "2026-12-16", kind: "UPDATE" },
   { id: "sweeper-x-share", date: "2026-12-15", kind: "UPDATE" },
